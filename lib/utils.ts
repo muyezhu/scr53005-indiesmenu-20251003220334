@@ -1,7 +1,11 @@
-export function getTable(memo: string, returnBoolean: boolean=false): string | boolean{
-    const tableIndex = memo.lastIndexOf('TABLE ');
-    if (tableIndex === -1) {
-        return returnBoolean ? false : 'no table information found';
-    }
-    return returnBoolean ? true : memo.substring(tableIndex)
+export function getTable(memo: string, returnBoolean = false): string | boolean {
+	// Extract the last numeric table reference (e.g., "TABLE 5") from the memo string.
+
+	const match = memo.match(/TABLE\s+(\d+)(?=\b(?!\w)|\s|$)(?!.*TABLE)/);
+
+	if (returnBoolean) {
+		return !!match;
+	}
+
+	return match ? match[1] : 'no table information found';
 }
